@@ -1,4 +1,5 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta property="og:title" content="دليل المانحين والمحسنين - جمعية اعتبار"><meta property="og:description" content="المنح المفتوحة الآن ومواعيد التقديم ووسائل التواصل مع الجهات المانحة في السعودية"><style>body{margin:0}[hidden]{display:none!important}</style></head><body><title>دليل المانحين والمحسنين</title>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta property="og:title" content="دليل المانحين والمحسنين - جمعية اعتبار"><meta property="og:description" content="المنح المفتوحة الآن ومواعيد التقديم ووسائل التواصل مع الجهات المانحة في السعودية"><style>body{margin:0}[hidden]{display:none!important}</style></head><body><!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>دليل المانحين والمحسنين</title>
 <meta name="claude:search" content="دليل عربي للجهات المانحة والمحسنين في السعودية بهوية جمعية اعتبار. يعرض المنح المفتوحة الآن في الأعلى مع رابط التقديم ووسائل التواصل، ثم المتوقع قريبًا، ثم دليلًا قابلًا للبحث والتصفية بمواعيد التقديم السابقة. وفيه زر لرجال الأعمال والعائلات الداعمة بقنوات مؤسساتهم الرسمية. Grants calendar and funder directory.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -28,6 +29,7 @@ input,select{display:block;width:100%;height:46px;margin-top:4px;padding:0 12px;
 summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--link)}ul{margin:0;padding-inline-start:20px}
 .ppl{columns:3 260px;column-gap:32px;list-style:none;padding:0;margin-top:14px}.ppl li{break-inside:avoid;padding:7px 0;border-bottom:1px solid var(--line)}.ppl small{display:block;font-size:14px;color:var(--mute)}
 .new{display:inline-block;background:#2FAECE;color:#0b1a33;font-size:13px;line-height:1.6;padding:0 9px;border-radius:9px;vertical-align:middle}
+.gf{display:grid;grid-template-columns:2fr 1fr;gap:12px;margin:16px 0 10px}.gf3{grid-template-columns:2fr 1fr 1fr}.hl{display:inline-block;border:1px solid #2FAECE;color:var(--link);font-size:13px;font-weight:normal;line-height:1.6;padding:0 9px;border-radius:9px;vertical-align:middle}@media(max-width:760px){.gf3{grid-template-columns:1fr 1fr}.gf3 label:first-child{grid-column:1/-1}}.gifts{list-style:none;padding:0;margin:8px 0 0}.gifts li{padding:4px 0}.gifts b{color:var(--ink)}
 .tabs{padding-block:16px;border-bottom:1px solid var(--line)}.tabs .in{display:flex;flex-wrap:wrap;gap:10px}.tabs button[aria-pressed=false]{background:var(--bg);color:var(--ink)}
 .foot{background:#203C74;color:#fff}.foot a{color:#9fe4f4}
 @media(max-width:760px){.hero .in,.row{grid-template-columns:minmax(0,1fr)}form{grid-template-columns:1fr 1fr}form label:first-child{grid-column:1/-1}.chart{height:220px}.chart div{font-size:13px}.chart span{writing-mode:vertical-rl;margin-inline:auto;height:56px}}
@@ -65,14 +67,14 @@ function contact(d,big){const o=[],a=url(d.apply),s=url(d.site);
  if(d.email)o.push(`<a href="mailto:${E(d.email)}" dir="ltr">${E(d.email)}</a>`);
  if(d.phone)o.push(`<bdi dir="ltr">${E(d.phone)}</bdi>`);
  return`<div class="ct">${o.join('')||'<span class="mute">لا توجد وسيلة تواصل منشورة في مصادرنا</span>'}</div>`}
-const fresh=d=>d.added&&days(D(d.added))>=-14,tag=d=>fresh(d)?'  <span class="new">جديد</span>':'';
+const HL=' <span class="hl">داعم بحائل</span>',fresh=d=>d.added&&days(D(d.added))>=-14,tag=d=>(fresh(d)?'  <span class="new">جديد</span>':'')+(d.hail?HL:'');
 const meta=d=>[d.type,d.city,d.scope].filter(Boolean).map(E).join('، ');
 function openRow(d){const w=d.live,u=w.to&&days(D(w.to))<=3;return`<article class="item"><div class="row"><div><h3>${E(d.name)}${tag(d)}</h3><div class="meta">${meta(d)}</div>${w.f?`<p class="note">المجالات: ${E(w.f)}</p>`:''}${d.note?`<p class="note">${E(d.note)}</p>`:''}</div><div class="when ${u?'urgent':''}"><b>${left(w)}</b>${w.to?F(D(w.from))+' إلى '+F(D(w.to)):''}<br>${url(w.src)?`<a href="${url(w.src)}" target="_blank" rel="noopener">مصدر الإعلان</a>`:''}</div></div>${contact(d,1)}</article>`}
 function when(d){if(d.live)return`<b>مفتوح الآن</b>${left(d.live)}`;if(d.ann)return`<b>يفتح ${F(D(d.ann.from))}</b>موعد معلن`;if(d.next){const x=new Date(d.next.t);return`<b>متوقع: ${M[x.getUTCMonth()]} ${x.getUTCFullYear()}</b>تقدير من مواعيد سابقة`}return d.windows.length?'<b>لا موعد معلن</b>':'<b>لا يوجد موعد معلن</b>يُنصح بالتواصل مباشرة'}
 function row(d){return`<article class="item"><div class="row"><div><h3>${E(d.name)}${tag(d)}</h3><div class="meta">${meta(d)}</div>${d.fields?`<p class="note">المجالات: ${E(d.fields)}</p>`:''}${d.note?`<p class="note">${E(d.note)}</p>`:''}${d.ehsan?`<p class="note mute">قدّمت عبر إحسان ${N(d.ehsan)} ريال</p>`:''}</div><div class="when">${when(d)}</div></div>${contact(d)}${d.windows.length?`<details><summary>فترات التقديم المرصودة (${d.windows.length})</summary><ul>${d.windows.map(w=>`<li>${F(D(w.from))}${w.to?' إلى '+F(D(w.to)):''}${reg(w)?'، تسجيل في البوابة':''} ${url(w.src)?`<a href="${url(w.src)}" target="_blank" rel="noopener">المصدر</a>`:''}</li>`).join('')}</ul></details>`:''}</article>`}
 const fold=s=>s.replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[\u064B-\u0652]/g,'').replace(/عبد ال/g,'عبدال').toLowerCase();
-const tab=b=>{$('biz').hidden=!b;$('main').hidden=b;$('b1').setAttribute('aria-pressed',!b);$('b2').setAttribute('aria-pressed',b)};
-$('b1').onclick=()=>tab(false);$('b2').onclick=()=>tab(true);
+const tab=k=>[['b1','main'],['b2','biz']].forEach(([b,s])=>{$(s).hidden=s!=k;$(b).setAttribute('aria-pressed',s==k)});
+$('b1').onclick=()=>tab('main');$('b2').onclick=()=>tab('biz');
 fetch('data.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(J=>{
  const A=J.donors;A.forEach(d=>{prep(d);d.k=fold([d.name,d.fields,d.scope,d.city,d.note].join(' '))});
  const op=A.filter(d=>d.live).sort((a,b)=>(a.live.to?D(a.live.to):9e15)-(b.live.to?D(b.live.to):9e15));
@@ -94,4 +96,5 @@ fetch('data.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}
 }).catch(()=>{$('upd').textContent='تعذّر تحميل البيانات. أعيدوا تحميل الصفحة.'});
 }
 </script>
-</body></html>
+
+</body></html></body></html>
